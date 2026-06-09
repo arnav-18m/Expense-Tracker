@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple, elegant, and beginner-friendly web application to track your daily income and expenses dynamically.">
+    <title>Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Expense Tracker</h1>
+            <p class="subtitle">Track your spending and save more</p>
+        </header>
+
+        <section class="balance-container" aria-labelledby="balance-title">
+            <h2 id="balance-title">YOUR BALANCE</h2>
+            <div class="balance-value" id="balance-amount">$0.00</div>
+            <div class="transaction-count-display">
+                Total Transactions: <span id="transaction-count">0</span>
+            </div>
+        </section>
+
+        <section class="stats-container">
+            <div class="stat-card income-card">
+                <h3>INCOME</h3>
+                <p class="stat-value" id="total-income">+$0.00</p>
+            </div>
+            <div class="stat-card expense-card">
+                <h3>EXPENSES</h3>
+                <p class="stat-value" id="total-expenses">-$0.00</p>
+            </div>
+        </section>
+
+        <section class="history-container" aria-labelledby="history-title">
+            <h2 id="history-title">Transaction History</h2>
+            <div class="empty-state" id="empty-state">
+                <p>No transactions added yet. Add your first transaction below!</p>
+            </div>
+            <ul class="transaction-list" id="transaction-list"></ul>
+        </section>
+
+        <section class="form-container" aria-labelledby="form-title">
+            <h2 id="form-title">Add New Transaction</h2>
+            <form id="transaction-form" autocomplete="off">
+                <div class="form-control">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g., Office Supplies" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-control">
+                        <label for="amount">Amount ($)</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="any" required>
+                    </div>
+                    <div class="form-control">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="" disabled selected>Select category...</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-control">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income (+)</option>
+                        <option value="expense" selected>Expense (-)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit" id="submit-btn">Add Transaction</button>
+                <div id="error-message" class="error-message"></div>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
